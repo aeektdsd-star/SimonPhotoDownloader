@@ -24,8 +24,7 @@ jobs:
 
       - name: Build EXE
         run: |
-          pyinstaller --onefile --windowed --name SimonPhotoDownloader --add-data "lds.xlsx;." photos.py
-
+          pyinstaller --onefile --windowed --name SimonPhotoDownloader photos.py
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
