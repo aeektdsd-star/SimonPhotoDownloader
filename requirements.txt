@@ -1,4 +1,7 @@
 selenium
 webdriver-manager
 openpyxl
-Pillow
+pillow
+opencv-python
+pytesseract
+pyinstaller

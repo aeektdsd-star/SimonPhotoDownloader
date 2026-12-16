@@ -28,21 +28,16 @@ print("Free Version - Starting... No Password Needed")
 IS_MAC = platform.system() == "Darwin"
 print(f"Running on: {'MAC' if IS_MAC else 'WINDOWS'}")
 
-# ===== WINDOWS FIX: Tesseract path =====
-if not IS_MAC:
-    try:
-        import pytesseract
-        pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-    except:
-        pass
-
 # ============ ALL WORK IN BILLING WORK ONLY - NO OTHER STORAGE ============
 def get_data_dir():
-    billing = os.path.join(os.path.expanduser("~"), "Desktop", "Billing Work")
+    # Customer's Billing Work folder is the ONLY place for data
+    # Ids.xlsx is already given by you in Billing Work. Whole work is here.
+    billing = os.path.expanduser("~/Desktop/Billing Work")
     os.makedirs(billing, exist_ok=True)
     return billing
 
 def get_ids_path():
+    # Use Ids.xlsx directly from Billing Work. Do NOT copy, do NOT create elsewhere.
     dest = os.path.join(get_data_dir(), "Ids.xlsx")
     if not os.path.exists(dest):
         print(f"ERROR: Ids.xlsx NOT FOUND in Billing Work: {dest}")
@@ -50,6 +45,7 @@ def get_ids_path():
     return dest
 
 def get_output_path(filename):
+    # All reports also go to Billing Work only
     return os.path.join(get_data_dir(), filename)
 
 DATA_DIR = get_data_dir()
@@ -298,7 +294,9 @@ def is_no_meter_image(path):
         print("Image check error:", e)
         return False
 
+# ============ NEW A+B: DESCRIPTION FROM PHOTO ============
 def extract_photo_description(photo_path):
+    """A = Lat/Lon/Location/Date via OCR, B = Energy meter present? via edges"""
     try:
         import cv2
         import pytesseract
@@ -415,6 +413,7 @@ def detect_far_meter(path):
         print("Far detection error:", e)
         return None
 
+# ============ FAST STARTUP - LOAD DONE IDs ONCE ============
 print("Loading done IDs once for fast startup...")
 DONE_IDS = set()
 def load_done_ids_once():
@@ -578,7 +577,7 @@ def show_custom_banner():
             if (!document.getElementById('simon-banner')) {
                 var d = document.createElement('div');
                 d.id = 'simon-banner';
-                d.innerText = 'Chrome being controlled by Simon PF Dkhar Software';
+                d.innerText = 'Chrome being controlled by Software Professional For Distribution LTD';
                 d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:999999;background:#1a73e8;color:white;text-align:center;font-size:14px;font-weight:bold;padding:6px 0;font-family:Arial;box-shadow:0 2px 5px rgba(0,0,0,0.3);';
                 document.body.appendChild(d);
                 document.body.style.paddingTop = '32px';
@@ -1068,6 +1067,7 @@ def do_one_id(c, mr, vill, deadline):
         return "Smart Meter"
     return "No photo"
 
+# ============ START - AUTO LOGIN WITH TERMINAL ID/PASSWORD ============
 driver.get("https://mepdcl.ubs.ieasybill.com/")
 time.sleep(3)
 show_custom_banner()
@@ -1078,6 +1078,7 @@ show_custom_banner()
 driver.minimize_window()
 bring_firefox_front()
 print("Chrome minimized - Firefox on top, you can work")
+# ======================================================
 
 for idx, (r, c, mr, vill) in enumerate(todo):
     if is_already_done(c, mr, vill):

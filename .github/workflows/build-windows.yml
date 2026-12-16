@@ -14,11 +14,10 @@ jobs:
       - name: Install deps
         run: |
           pip install -r requirements.txt
-          pip install pyinstaller
       - name: Build EXE
-        run: pyinstaller --onefile --console --name SimonMeterApp photos.py
+        run: pyinstaller --onefile --console --name SPFDBilling --hidden-import selenium --hidden-import selenium.webdriver --hidden-import selenium.webdriver.chrome.service --hidden-import selenium.webdriver.common.by --hidden-import webdriver_manager --hidden-import webdriver_manager.chrome --hidden-import openpyxl --collect-all selenium --collect-all webdriver_manager photos.py
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: SimonMeterApp-Windows
-          path: dist/SimonMeterApp.exe
+          name: SPFDBilling-Windows
+          path: dist/SPFDBilling.exe
