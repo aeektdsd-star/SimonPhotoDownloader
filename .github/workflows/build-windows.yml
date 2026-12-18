@@ -1,4 +1,4 @@
-name: Build Windows EXE
+name: Build Windows App
 on:
   push:
     branches: [ main ]
@@ -12,10 +12,18 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install deps
-        run: |
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
       - name: Build EXE
         run: pyinstaller --onefile --console --name SPFDBilling --hidden-import selenium --hidden-import selenium.webdriver --hidden-import selenium.webdriver.chrome.service --hidden-import selenium.webdriver.common.by --hidden-import webdriver_manager --hidden-import webdriver_manager.chrome --hidden-import openpyxl --collect-all selenium --collect-all webdriver_manager photos.py
+      - name: Build Installer
+        run: |
+          choco install innosetup -y
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+      - name: Upload Setup
+        uses: actions/upload-artifact@v4
+        with:
+          name: SPFDBilling-Setup
+          path: SPFDBilling-Setup.exe
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
