@@ -1,0 +1,8 @@
+*.zip
+*.pdf
+*.exe
+*.pkg
+*.xlsx
+__pycache__/
+dist/
+build/
